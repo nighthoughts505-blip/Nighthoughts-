@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Master Your Mind. Own Your Silence. — Night Thoughts</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500;600&family=Space+Mono:wght@400;700&display=swap');
+
+  :root {
+    --void: #080810;
+    --deep: #0d0d1a;
+    --surface: #12121f;
+    --lift: #1a1a2e;
+    --edge: #252540;
+    --pulse: #7c6bff;
+    --glow: #a594ff;
+    --ember: #ff6b6b;
+    --gold: #ffd166;
+    --text: #e8e8f0;
+    --dim: #8888aa;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--void);
+    color: var(--text);
+    font-family: 'Inter', sans-serif;
+    font-size: 15px;
+    line-height: 1.7;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 60px 24px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -100px; left: 50%; transform: translateX(-50%);
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(124,107,255,0.1) 0%, transparent 65%);
+    pointer-events: none;
+  }
+
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -80px; left: 50%; transform: translateX(-50%);
+    width: 400px; height: 400px;
+    background: radial-gradient(circle, rgba(255,107,107,0.06) 0%, transparent 65%);
+    pointer-events: none;
+  }
+
+  .brand-top {
+    display: flex; align-items: center; gap: 10px;
+    margin-bottom: 48px;
+    position: relative; z-index: 2;
+  }
+
+  .brand-icon-sm {
+    width: 32px; height: 32px;
+    background: linear-gradient(135deg, #000000, #2d0a6e);
+    border: 1px solid #7c6bff;
+    border-radius: 7px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 16px;
+    filter: grayscale(1) sepia(1) hue-rotate(230deg) saturate(3) brightness(0.7);
+    box-shadow: 0 0 10px rgba(124,107,255,0.3);
+  }
+
+  .brand-name-sm {
+    font-family: 'Playfair Display', serif;
+    font-size: 15px; font-weight: 700;
+  }
+
+  .brand-name-sm span { color: var(--glow); }
+
+  .hero-tag {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--pulse);
+    background: rgba(124,107,255,0.1);
+    border: 1px solid rgba(124,107,255,0.3);
+    padding: 6px 16px; border-radius: 20px;
+    margin-bottom: 32px;
+    position: relative; z-index: 2;
+  }
+
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(36px, 6vw, 72px);
+    font-weight: 700;
+    line-height: 1.1;
+    max-width: 800px;
+    margin-bottom: 24px;
+    position: relative; z-index: 2;
+  }
+
+  .hero-title em { font-style: italic; color: var(--glow); }
+
+  .hero-sub {
+    font-size: clamp(15px, 2vw, 18px);
+    color: var(--dim);
+    max-width: 540px;
+    line-height: 1.8;
+    margin-bottom: 48px;
+    position: relative; z-index: 2;
+  }
+
+  .hero-sub strong { color: var(--text); font-weight: 500; }
+
+  .price-block {
+    display: flex; flex-direction: column; align-items: center;
+    gap: 16px;
+    position: relative; z-index: 2;
+  }
+
+  .price-tag {
+    font-family: 'Playfair Display', serif;
+    font-size: 56px; font-weight: 700;
+    color: var(--gold);
+    line-height: 1;
+  }
+
+  .price-sub {
+    font-size: 12px; color: var(--dim);
+    font-family: 'Space Mono', monospace;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    margin-top: -8px;
+  }
+
+  .cta-btn {
+    display: inline-flex; align-items: center; gap: 10px;
+    background: linear-gradient(135deg, var(--pulse), #6254cc);
+    color: white; text-decoration: none;
+    padding: 16px 36px; border-radius: 12px;
+    font-family: 'Inter', sans-serif;
+    font-size: 15px; font-weight: 700;
+    transition: opacity 0.2s, transform 0.2s;
+    box-shadow: 0 8px 32px rgba(124,107,255,0.3);
+  }
+
+  .cta-btn:hover { opacity: 0.9; transform: translateY(-2px); }
+
+  .guarantee {
+    font-size: 11px; color: var(--dim);
+    display: flex; align-items: center; gap: 6px;
+  }
+
+  .scroll-hint {
+    position: absolute; bottom: 32px; left: 50%; transform: translateX(-50%);
+    font-size: 11px; color: var(--dim);
+    font-family: 'Space Mono', monospace;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    animation: bounce 2s ease infinite;
+    z-index: 2;
+  }
+
+  @keyframes bounce {
+    0%,100% { transform: translateX(-50%) translateY(0); }
+    50% { transform: translateX(-50%) translateY(6px); }
+  }
+
+  /* ── SECTIONS ── */
+  section {
+    padding: 80px 24px;
+    max-width: 860px;
+    margin: 0 auto;
+  }
+
+  .section-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 9px; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--pulse); margin-bottom: 16px;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(24px, 3.5vw, 38px);
+    font-weight: 700; line-height: 1.2;
+    margin-bottom: 20px;
+  }
+
+  .section-title em { font-style: italic; color: var(--glow); }
+
+  .section-body {
+    color: var(--dim); font-size: 15px; line-height: 1.8;
+    max-width: 640px;
+  }
+
+  .divider {
+    border: none;
+    border-top: 1px solid var(--edge);
+    max-width: 860px; margin: 0 auto;
+  }
+
+  /* ── WHO IT'S FOR ── */
+  .pain-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 16px;
+    margin-top: 40px;
+  }
+
+  @media (max-width: 700px) { .pain-grid { grid-template-columns: 1fr; } }
+
+  .pain-card {
+    background: var(--surface);
+    border: 1px solid var(--edge);
+    border-radius: 12px;
+    padding: 20px;
+    text-align: center;
+  }
+
+  .pain-emoji { font-size: 32px; margin-bottom: 12px; }
+  .pain-title { font-size: 13px; font-weight: 600; margin-bottom: 8px; }
+  .pain-desc { font-size: 11px; color: var(--dim); line-height: 1.6; }
+
+  /* ── PULL QUOTE ── */
+  .pull-quote {
+    border-left: 3px solid var(--pulse);
+    padding: 24px 32px;
+    margin: 40px 0;
+    background: rgba(124,107,255,0.04);
+    border-radius: 0 12px 12px 0;
+  }
+
+  .pull-quote p {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(18px, 2.5vw, 24px);
+    font-style: italic; line-height: 1.5;
+    color: var(--text);
+  }
+
+  /* ── CHAPTERS ── */
+  .chapters-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-top: 40px;
+  }
+
+  @media (max-width: 600px) { .chapters-grid { grid-template-columns: 1fr; } }
+
+  .chapter-card {
+    background: var(--surface);
+    border: 1px solid var(--edge);
+    border-radius: 12px;
+    padding: 24px;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+
+  .chapter-card:hover { border-color: var(--pulse); transform: translateY(-2px); }
+
+  .chapter-num {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px; letter-spacing: 0.1em;
+    color: var(--pulse); margin-bottom: 12px;
+  }
+
+  .chapter-icon { font-size: 28px; margin-bottom: 12px; }
+
+  .chapter-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 17px; font-weight: 700;
+    margin-bottom: 8px; line-height: 1.3;
+  }
+
+  .chapter-desc { font-size: 12px; color: var(--dim); line-height: 1.7; }
+
+  .chapter-items {
+    list-style: none; margin-top: 12px;
+    display: flex; flex-direction: column; gap: 4px;
+  }
+
+  .chapter-items li {
+    font-size: 11px; color: var(--dim);
+    display: flex; align-items: flex-start; gap: 6px;
+  }
+
+  .chapter-items li::before { content: '→'; color: var(--pulse); flex-shrink: 0; margin-top: 1px; }
+
+  /* ── TOOLS ── */
+  .tools-list { display: flex; flex-direction: column; gap: 12px; margin-top: 32px; }
+
+  .tool-item {
+    display: flex; gap: 16px; align-items: flex-start;
+    background: var(--surface);
+    border: 1px solid var(--edge);
+    border-radius: 10px; padding: 16px 20px;
+  }
+
+  .tool-num {
+    font-family: 'Space Mono', monospace;
+    font-size: 11px; color: var(--pulse);
+    flex-shrink: 0; margin-top: 2px; min-width: 24px;
+  }
+
+  .tool-title { font-weight: 600; font-size: 14px; margin-bottom: 4px; }
+  .tool-desc { font-size: 12px; color: var(--dim); line-height: 1.6; }
+
+  /* ── BONUS ── */
+  .bonus-card {
+    background: linear-gradient(135deg, rgba(255,209,102,0.06), rgba(124,107,255,0.06));
+    border: 1px solid rgba(255,209,102,0.25);
+    border-radius: 12px; padding: 28px;
+    margin-top: 32px;
+    display: flex; gap: 20px; align-items: flex-start;
+  }
+
+  .bonus-icon { font-size: 36px; flex-shrink: 0; }
+
+  .bonus-tag {
+    font-family: 'Space Mono', monospace;
+    font-size: 9px; letter-spacing: 0.15em; text-transform: uppercase;
+    color: var(--gold);
+    background: rgba(255,209,102,0.1);
+    border: 1px solid rgba(255,209,102,0.25);
+    padding: 3px 8px; border-radius: 10px;
+    display: inline-block; margin-bottom: 8px;
+  }
+
+  .bonus-title { font-family: 'Playfair Display', serif; font-size: 18px; font-weight: 700; margin-bottom: 6px; }
+  .bonus-desc { font-size: 12px; color: var(--dim); line-height: 1.7; }
+
+  /* ── BOTTOM CTA ── */
+  .cta-section {
+    padding: 80px 24px;
+    text-align: center;
+    background: radial-gradient(ellipse at center, rgba(124,107,255,0.07) 0%, transparent 70%);
+    border-top: 1px solid var(--edge);
+  }
+
+  .cta-inner { display: flex; flex-direction: column; align-items: center; gap: 16px; }
+
+  .includes-list {
+    display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-bottom: 8px;
+  }
+
+  .includes-pill {
+    font-size: 11px; color: var(--dim);
+    background: var(--surface);
+    border: 1px solid var(--edge);
+    padding: 4px 12px; border-radius: 20px;
+    display: flex; align-items: center; gap: 5px;
+  }
+
+  .includes-pill::before { content: '✓'; color: #4ade80; }
+
+  footer {
+    padding: 32px 24px;
+    border-top: 1px solid var(--edge);
+    text-align: center;
+    font-size: 11px; color: var(--dim);
+    font-family: 'Space Mono', monospace;
+    letter-spacing: 0.05em;
+  }
+
+  footer span { color: var(--glow); }
+</style>
+</head>
+<body>
+
+<!-- ── HERO ── -->
+<div class="hero">
+  <div class="brand-top">
+    <div class="brand-icon-sm">🌙</div>
+    <div class="brand-name-sm">Night <span>Thoughts</span></div>
+  </div>
+
+  <div class="hero-tag">Digital Guide · $15</div>
+
+  <h1 class="hero-title">
+    Master Your Mind.<br>
+    <em>Own Your Silence.</em>
+  </h1>
+
+  <p class="hero-sub">
+    A <strong>deep, practical guide</strong> for people who overthink, feel everything intensely, and want to finally take control — of their emotions, their habits, and their days.
+  </p>
+
+  <div class="price-block">
+    <div>
+      <div class="price-tag">$15</div>
+      <div class="price-sub">One-time · Digital Download · Instant Access</div>
+    </div>
+    <a class="cta-btn" href="https://nightthoughts27.gumroad.com/l/Masteryourmind" target="_blank" rel="noopener noreferrer">
+      Get Instant Access ↗
+    </a>
+    <div class="guarantee">🔒 &nbsp;Secure checkout via Gumroad · Instant PDF download</div>
+  </div>
+
+  <div class="scroll-hint">↓ &nbsp;See what's inside</div>
+</div>
+
+<!-- ── WHO IT'S FOR ── -->
+<hr class="divider">
+<section>
+  <div class="section-label">Who This Is For</div>
+  <h2 class="section-title">Built for the ones who <em>feel too much</em> and sleep too late.</h2>
+  <p class="section-body">
+    You stay up at 2am with your thoughts running circles. You have big goals but some days can't even start. You feel things deeply — joy, stress, anxiety, ambition — and nobody ever gave you a real system to handle it all. This guide was made for you.
+  </p>
+  <div class="pain-grid">
+    <div class="pain-card">
+      <div class="pain-emoji">🌀</div>
+      <div class="pain-title">Overthinking Everything</div>
+      <div class="pain-desc">Your mind won't shut off. You replay conversations, spiral on decisions, and exhaust yourself before the day even starts.</div>
+    </div>
+    <div class="pain-card">
+      <div class="pain-emoji">🔥</div>
+      <div class="pain-title">Emotional Rollercoaster</div>
+      <div class="pain-desc">One bad moment ruins your whole day. You react when you should pause. You feel out of control of your own emotions.</div>
+    </div>
+    <div class="pain-card">
+      <div class="pain-emoji">😶</div>
+      <div class="pain-title">You Know What to Do — But Don't</div>
+      <div class="pain-desc">You have goals. You know the steps. But something keeps pulling you back. Discipline feels like a myth made for other people.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ── PULL QUOTE ── -->
+<hr class="divider">
+<section style="padding-bottom:0">
+  <div class="pull-quote">
+    <p>"The war isn't out there. It's in the six inches between your ears. Win that — and everything else becomes possible."</p>
+  </div>
+</section>
+
+<!-- ── CHAPTERS ── -->
+<section>
+  <div class="section-label">What's Inside</div>
+  <h2 class="section-title">5 Chapters. <em>Real tools.</em> Zero fluff.</h2>
+  <p class="section-body">Each chapter is written to be read and immediately applied. No theory — just what actually works, broken down simply.</p>
+
+  <div class="chapters-grid">
+    <div class="chapter-card">
+      <div class="chapter-num">CHAPTER 01</div>
+      <div class="chapter-icon">🧠</div>
+      <div class="chapter-title">The Overthinking Trap</div>
+      <div class="chapter-desc">Why your brain keeps looping — and the exact method to break the cycle in under 3 minutes.</div>
+      <ul class="chapter-items">
+        <li>The spiral trigger and how to spot it early</li>
+        <li>The 3-minute thought interrupt technique</li>
+        <li>How to separate real problems from mental noise</li>
+        <li>The one question that ends most spirals instantly</li>
+      </ul>
+    </div>
+    <div class="chapter-card">
+      <div class="chapter-num">CHAPTER 02</div>
+      <div class="chapter-icon">🌊</div>
+      <div class="chapter-title">Emotional Control</div>
+      <div class="chapter-desc">How to feel everything deeply — without letting it destroy your day, your relationships, or your peace.</div>
+      <ul class="chapter-items">
+        <li>The pause-and-name method for intense emotions</li>
+        <li>How to stop reacting and start responding</li>
+        <li>Processing anger, sadness & anxiety without suppressing</li>
+        <li>Building emotional recovery speed</li>
+      </ul>
+    </div>
+    <div class="chapter-card">
+      <div class="chapter-num">CHAPTER 03</div>
+      <div class="chapter-icon">⚡</div>
+      <div class="chapter-title">Discipline Without Force</div>
+      <div class="chapter-desc">Forget motivation. Here's how to build a system that makes action feel automatic — even on hard days.</div>
+      <ul class="chapter-items">
+        <li>Why willpower fails and what replaces it</li>
+        <li>The 2-minute anchor habit system</li>
+        <li>How to design your environment for consistency</li>
+        <li>The only 3 habits you actually need to start</li>
+      </ul>
+    </div>
+    <div class="chapter-card">
+      <div class="chapter-num">CHAPTER 04</div>
+      <div class="chapter-icon">🌙</div>
+      <div class="chapter-title">Night Routines That Work</div>
+      <div class="chapter-desc">Your night shapes your next day. Learn how to end each day with intention so you wake up lighter.</div>
+      <ul class="chapter-items">
+        <li>The 20-minute wind-down sequence</li>
+        <li>How to offload your thoughts before bed</li>
+        <li>Ending screen-doom without fighting yourself</li>
+        <li>The night reflection that takes 5 minutes</li>
+      </ul>
+    </div>
+    <div class="chapter-card">
+      <div class="chapter-num">CHAPTER 05</div>
+      <div class="chapter-icon">🎯</div>
+      <div class="chapter-title">Building Mental Toughness</div>
+      <div class="chapter-desc">How to become someone who keeps going — even when it's slow, quiet, and nobody's watching.</div>
+      <ul class="chapter-items">
+        <li>The identity shift that changes everything</li>
+        <li>How to handle setbacks without quitting</li>
+        <li>Staying consistent when results aren't visible yet</li>
+        <li>Building a personal philosophy you live by</li>
+      </ul>
+    </div>
+    <div class="chapter-card" style="background:linear-gradient(135deg,rgba(124,107,255,0.08),rgba(255,107,107,0.04));border-color:rgba(124,107,255,0.25)">
+      <div class="chapter-num">INCLUDED</div>
+      <div class="chapter-icon">📋</div>
+      <div class="chapter-title">Action Workbook</div>
+      <div class="chapter-desc">Every chapter ends with a simple exercise. The workbook pulls them all together into a 30-day personal challenge.</div>
+      <ul class="chapter-items">
+        <li>30 daily reflection prompts</li>
+        <li>Weekly check-in template</li>
+        <li>Personal values mapping exercise</li>
+        <li>The identity statement builder</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ── TOOLS ── -->
+<hr class="divider">
+<section>
+  <div class="section-label">Practical Tools</div>
+  <h2 class="section-title">Things you can use <em>today.</em></h2>
+  <p class="section-body">Every tool is designed to work in the real world — not in a perfect morning with two hours to spare.</p>
+  <div class="tools-list">
+    <div class="tool-item">
+      <div class="tool-num">01</div>
+      <div><div class="tool-title">The 3-Minute Thought Reset</div><div class="tool-desc">A breathing + labeling technique you can do anywhere to stop a mental spiral before it takes over.</div></div>
+    </div>
+    <div class="tool-item">
+      <div class="tool-num">02</div>
+      <div><div class="tool-title">The Daily 3 — Simplified Planning</div><div class="tool-desc">Identify the 3 things that actually move your life forward today. Takes 2 minutes every morning.</div></div>
+    </div>
+    <div class="tool-item">
+      <div class="tool-num">03</div>
+      <div><div class="tool-title">The Emotion Map</div><div class="tool-desc">A simple framework for identifying what you're actually feeling versus what you're reacting to.</div></div>
+    </div>
+    <div class="tool-item">
+      <div class="tool-num">04</div>
+      <div><div class="tool-title">The Night Debrief (5 min)</div><div class="tool-desc">Three questions before bed that help you process the day and go to sleep with a clear head.</div></div>
+    </div>
+    <div class="tool-item">
+      <div class="tool-num">05</div>
+      <div><div class="tool-title">The Identity Statement</div><div class="tool-desc">A one-sentence declaration of who you're becoming. Read it every day. It rewires how you make decisions.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ── BONUS ── -->
+<hr class="divider">
+<section>
+  <div class="section-label">Bonus Included</div>
+  <h2 class="section-title">Something extra — <em>on us.</em></h2>
+  <div class="bonus-card">
+    <div class="bonus-icon">🎁</div>
+    <div>
+      <div class="bonus-tag">Free Bonus</div>
+      <div class="bonus-title">The 30-Day Inner Silence Challenge</div>
+      <div class="bonus-desc">A structured 30-day challenge — one small action per day, 5 to 15 minutes max. By day 30, you'll have built real habits, a clearer mind, and a relationship with yourself you didn't have before. Included free.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ── BOTTOM CTA ── -->
+<div class="cta-section">
+  <div class="section-label" style="text-align:center">Get It Now</div>
+  <h2 class="section-title" style="max-width:600px;text-align:center;margin:0 auto 16px">
+    Your mind is the most powerful thing you own.<br>
+    <em>Start treating it that way.</em>
+  </h2>
+  <p class="section-body" style="text-align:center;margin:0 auto 40px">
+    One guide. Five chapters. Real tools. $15 — and it pays for itself the first time you don't lose a day to your own head.
+  </p>
+  <div class="cta-inner">
+    <div class="includes-list">
+      <div class="includes-pill">5 Deep Chapters</div>
+      <div class="includes-pill">Action Workbook</div>
+      <div class="includes-pill">5 Daily Tools</div>
+      <div class="includes-pill">30-Day Challenge</div>
+      <div class="includes-pill">Instant PDF Download</div>
+    </div>
+    <div style="font-family:'Playfair Display',serif;font-size:52px;font-weight:700;color:var(--gold);line-height:1;">$15</div>
+    <div style="font-family:'Space Mono',monospace;font-size:10px;color:var(--dim);letter-spacing:0.1em;text-transform:uppercase;margin-top:-8px;">One-time · No subscription</div>
+    <a class="cta-btn" href="https://nightthoughts27.gumroad.com/l/Masteryourmind" target="_blank" rel="noopener noreferrer">
+      Get Instant Access ↗
+    </a>
+    <div style="font-size:11px;color:var(--dim);display:flex;align-items:center;gap:6px;">🔒 &nbsp;Secure checkout · Instant download · Night Thoughts</div>
+  </div>
+</div>
+
+<footer>
+  <p>© 2026 <span>Night Thoughts</span> · All rights reserved</p>
+</footer>
+
+</body>
+</html>
